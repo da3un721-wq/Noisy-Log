@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noisy Log 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbit&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="page1" class="page">
+        <div class="p1-container">
+            <img src="./assets/title_main.png" alt="Noisy Log" class="main-title-img">
+            
+            <div class="month-selector">
+                <div class="month-row">
+                    <button onclick="goToMonth(1)">1</button>
+                    <button onclick="goToMonth(2)">2</button>
+                    <button onclick="goToMonth(3)">3</button>
+                    <button onclick="goToMonth(4)">4</button>
+                    <button onclick="goToMonth(5)">5</button>
+                    <button onclick="goToMonth(6)">6</button>
+                </div>
+                <div class="month-gap"></div>
+                <div class="month-row">
+                    <button onclick="goToMonth(7)">7</button>
+                    <button onclick="goToMonth(8)">8</button>
+                    <button onclick="goToMonth(9)">9</button>
+                    <button onclick="goToMonth(10)">10</button>
+                    <button onclick="goToMonth(11)">11</button>
+                    <button onclick="goToMonth(12)">12</button>
+                </div>
+            </div>
+        </div>
+        
+        <button id="reset-btn" onclick="resetData()">data reset</button>
+    </section>
+
+    <section id="page2" class="page hidden">
+        <div class="p2-container">
+            <div class="nav-bar">
+                <button onclick="goBack('page1')" class="back-btn">← BACK</button>
+                <div class="month-title-wrapper">
+                    <img id="month-title-img" src="" alt="Month Title">
+                </div>
+            </div>
+
+            <div class="calendar-header">
+                <div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div>
+            </div>
+            
+            <div id="calendar-grid" class="calendar-grid"></div>
+        </div>
+    </section>
+
+    <section id="page3" class="page hidden">
+        <div class="p3-container">
+            <div class="diary-header">
+                <img src="./assets/title_today.png" alt="TODAY" class="today-title-img">
+                <button onclick="saveAndExit()" class="close-btn">SAVE & EXIT</button>
+            </div>
+            
+            <div class="diary-paper">
+                <div id="trace-layer"></div>
+                <div id="mirror-layer"></div>
+                <textarea id="real-input" spellcheck="false" placeholder=""></textarea>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
